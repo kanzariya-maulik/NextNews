@@ -1,18 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Gujarati } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { BottomNav } from "@/components/BottomNav";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { cn } from "@/lib/utils";
 import Script from "next/script";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const gujarati = Noto_Sans_Gujarati({ 
-  subsets: ["gujarati"], 
-  variable: "--font-gujarati",
-  weight: ["400", "500", "600", "700"] 
-});
 
 export const viewport: Viewport = {
   themeColor: 'black',
@@ -22,16 +10,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://news-ochre-six.vercel.app'), // Using the aliased URL from deployment
+  metadataBase: new URL('https://news-ochre-six.vercel.app'),
   title: {
-    default: "Gujarati Daily News | તાજા સમાચાર | Top Stories",
-    template: "%s | Gujarati Daily News"
+    default: "Pulse - Real-time News Feed",
+    template: "%s | Pulse"
   },
-  description: "Stay updated with the latest news in Gujarati, English, and Hindi. Breaking news, politics, sports, business, and entertainment from top sources.",
-  keywords: ["Gujarati News", "Gujarati Samachar", "Latest News", "India News", "Gujarat Politics", "સમાચાર", "ગુજરાતી", "Breaking News Gujarat"],
+  description: "Stay connected with the pulse of the world. Real-time news updates in a beautiful Twitter-style interface.",
+  keywords: ["News", "Real-time", "Breaking News", "World News", "Pulse", "Twitter-style", "News Feed"],
   authors: [{ name: "Maulik Kanzariya" }],
   creator: "Maulik Kanzariya",
-  publisher: "Gujarati Daily News",
+  publisher: "Pulse News",
   robots: {
     index: true,
     follow: true,
@@ -45,25 +33,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'gu_IN',
+    locale: 'en_US',
     url: 'https://news-ochre-six.vercel.app',
-    title: 'Gujarati Daily News | તાજા સમાચાર',
-    description: 'Read the latest news in Gujarati, Hindi and English. Your trusted source for real-time updates.',
-    siteName: 'Gujarati Daily News',
+    title: 'Pulse - Real-time News Feed',
+    description: 'Stay connected with the pulse of the world. Real-time news updates in a beautiful interface.',
+    siteName: 'Pulse',
     images: [
       {
-        url: '/og-image.png', // We typically need to generate this, but defining it is good practice
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Gujarati Daily News',
+        alt: 'Pulse News Feed',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gujarati Daily News',
-    description: 'Latest Gujarati News and Updates',
-    creator: '@gujaratidaily',
+    title: 'Pulse - Real-time News Feed',
+    description: 'Stay connected with the pulse of the world',
+    creator: '@pulse',
   },
   category: 'news',
 };
@@ -74,33 +62,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="gu" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <meta name="google-adsense-account" content="ca-pub-7500822934700671" />
+      </head>
+      <body className="bg-black text-white scrollbar-hide">
         <Script
+          id="adsense-script"
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7500822934700671"
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-      </head>
-      <body className={cn(
-        "min-h-screen bg-background font-sans antialiased",
-        inter.variable,
-        gujarati.variable
-      )}>
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-          <Navbar />
-          <main className="flex-1 pb-16 md:pb-0">
-            {children}
-          </main>
-          <BottomNav />
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );
